@@ -1,0 +1,17 @@
+# Cloud-only runtime. Deliberately NO torch / sentence-transformers /
+# transformers / sentencepiece / ollama: the container runs ONNX Runtime for
+# embeddings and calls Groq over HTTPS for generation and translation.
+# Local development keeps using requirements.txt (torch) unchanged.
+
+fastapi==0.143.3
+uvicorn==0.54.0
+pydantic==2.14.1
+httpx==0.28.1
+
+faiss-cpu==1.15.1
+rank-bm25==0.2.2
+numpy==2.5.4
+PyYAML==6.0.3
+
+onnxruntime==1.32.0
+tokenizers==0.23.3

@@ -1,0 +1,10 @@
+# The index verifies SHA-256 of every chunks.jsonl at startup. Line-ending
+# normalisation would change those bytes on checkout, so data and model files
+# must be stored and checked out verbatim.
+data/** -text
+models/** -text
+*.jsonl -text
+*.pkl -text
+*.faiss -text
+*.onnx -text
+*.pdf -text

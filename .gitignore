@@ -1,0 +1,12 @@
+# Secrets / local
+.env
+.env.*
+*.key
+groq.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-cloud/
+.pytest_cache/

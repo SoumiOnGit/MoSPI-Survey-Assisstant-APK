@@ -1,0 +1,27 @@
+﻿survey_id: asuse_2026
+survey_name: "Annual Survey of Unincorporated Sector Enterprises (ASUSE) 2026"
+round: "January 2026 - December 2026"
+agency: "Ministry of Statistics and Programme Implementation (MoSPI)"
+
+documents:
+  - document_id: instructions_vol1
+    file: "ASUSE_2026_vol_I.pdf"
+    title: "Instructions to Field Staff, Volume I: ASUSE 2026"
+    version: "December 2025"
+    effective_date: "2026-01"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      228 PDF pages. Covers design, concepts, definitions and procedures.
+      PDF page 216 has no extractable text; page 228 has thin extractable text.
+
+  - document_id: schedules_vol2
+    file: "ASUSE_2026_vol_II.pdf"
+    title: "Instructions to Field Staff, Volume II: ASUSE 2026 Schedules of Enquiry"
+    version: "December 2025"
+    effective_date: "2026-01"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      38 PDF pages. Contains Schedule LSU and Schedule ESU. PDF pages 4
+      and 38 have thin extractable text.

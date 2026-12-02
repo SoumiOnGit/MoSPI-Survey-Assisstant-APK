@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: mospi-survey-assistant
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Provider: Groq only. No local fallback exists in this mode.
+      - key: MOSPI_LLM_PROVIDER
+        value: groq
+      - key: MOSPI_GROQ_MODEL
+        value: openai/gpt-oss-120b
+      # Secret: paste in the Render dashboard, never in the repo.
+      - key: MOSPI_GROQ_API_KEY
+        sync: false
+      # Cloud translation via the same Groq client (no local NLLB).
+      - key: MOSPI_TRANSLATION
+        value: groq
+      # Experimental deterministic rule engine stays off.
+      - key: MOSPI_RULE_ENGINE
+        value: "0"
+      # ONNX embeddings keep the 512 MB free instance within RAM.
+      - key: MOSPI_EMBEDDING_BACKEND
+        value: onnx
+      - key: MOSPI_ONNX_MODEL_DIR
+        value: /app/models/onnx/minilm
+      - key: MOSPI_GENERATION_HARD_TIMEOUT_S
+        value: "120"
+      - key: MOSPI_LLM_NUM_PREDICT
+        value: "320"
+      - key: MOSPI_CACHE
+        value: "1"

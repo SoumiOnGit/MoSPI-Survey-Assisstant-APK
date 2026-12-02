@@ -1,0 +1,27 @@
+﻿survey_id: plfs_2026
+survey_name: "Periodic Labour Force Survey (PLFS) 2026"
+round: "January 2026 - December 2026"
+agency: "Ministry of Statistics and Programme Implementation (MoSPI)"
+
+documents:
+  - document_id: instructions_vol1
+    file: "PLFS_INSTRUCTION MANUAL_VOL_I (2).pdf"
+    title: "Instructions to Field Staff, Volume I: Periodic Labour Force Survey"
+    version: "January 2026"
+    effective_date: "2026-01"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      226 PDF pages. Covers Schedule 10.4 and PLFS field procedures.
+      PDF pages 1, 2, 4, 6, 225 and 226 have no extractable text.
+
+  - document_id: schedule_10_4_first_visit
+    file: "Schedule10.4_FIRSTVISIT_Jan_Dec_2026.pdf"
+    title: "PLFS Schedule 10.4: Employment and Unemployment, First Visit"
+    version: "January 2026"
+    effective_date: "2026-01"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      13 PDF pages. First-visit questionnaire for the January-December
+      2026 PLFS period. Complete extractable text layer.

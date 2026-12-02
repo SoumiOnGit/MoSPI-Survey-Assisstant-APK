@@ -1,0 +1,47 @@
+{
+  "survey_id": "ufs",
+  "built_at": "2026-11-19T05:16:44+00:00",
+  "pipeline": "backend.ingestion v1 (extract/clean/structure/chunk)",
+  "documents": [
+    {
+      "document_id": "guidelines",
+      "file": "Guidelines_UFS.pdf",
+      "sha256": "91f095f0b8a00a06088c43f8d35463a9b2fb86509111b6553aff63384ca9355e",
+      "n_pages": 5,
+      "body_size_pt": 12.0,
+      "n_segments": 10,
+      "n_chunks": 5,
+      "chunk_stats": {
+        "total": 5,
+        "by_kind": {
+          "clause": 5
+        },
+        "max_chars": 1242,
+        "oversized_splits": 0
+      },
+      "chapters": [],
+      "image_only_pages": [],
+      "thin_text_pages": [],
+      "table_pages": [],
+      "printed_page_offset": {
+        "offset": null,
+        "pages": 0
+      },
+      "letter_printed_pages": 0,
+      "pages_without_printed_page": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "totals": {
+    "pages": 5,
+    "chunks": 5,
+    "chunks_by_kind": {
+      "clause": 5
+    }
+  }
+}

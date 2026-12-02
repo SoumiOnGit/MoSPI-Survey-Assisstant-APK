@@ -1,0 +1,28 @@
+﻿survey_id: asisse_2026
+survey_name: "Annual Survey of Incorporated Services Sector Enterprises (ASISSE) 2026"
+round: "2026"
+agency: "Ministry of Statistics and Programme Implementation (MoSPI)"
+
+documents:
+  - document_id: instructions_vol1
+    file: "ASISSE Instruction Manual (Soft Copy).pdf"
+    title: "Instructions to Field Staff, Volume I: ASISSE 2026"
+    version: "February 2026"
+    effective_date: "2026-02"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      334 PDF pages. Covers concepts, definitions, procedures and schedule
+      of enquiry for the Annual Survey of Incorporated Services Sector
+      Enterprises. PDF page 334 has thin extractable text.
+
+  - document_id: schedule_of_enquiry
+    file: "ASISSE_Questionnaire.pdf"
+    title: "ASISSE 2026: Schedule of Enquiry"
+    version: "February 2026"
+    effective_date: "2026-02"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      14 PDF pages. Contains the enterprise survey questionnaire and
+      associated blocks and codes.

@@ -1,0 +1,21 @@
+# Knowledge-source manifest — authoritative metadata for ingestion (FR-01, FR-12).
+# Paths are relative to this manifest's folder. Keep records when replacing manuals.
+
+survey_id: cpi_2024
+survey_name: "Consumer Price Index (CPI) - New Series with Base Year 2024"
+round: "2024 series (base revision)"
+agency: "Ministry of Statistics and Programme Implementation (MoSPI)"
+
+documents:
+  - document_id: field_manual
+    file: "CPI 2024 - Instruction Manual for Field Officials.pdf"
+    title: "Instructions to Field Staff for New Series of Consumer Price Index (CPI) with Base Year 2024"
+    version: "v2.0"
+    effective_date: "2026-06"
+    issuer: "Price Statistics Division, National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      78 PDF pages; printed page numbers run 1-76 (offset -2 from PDF pages).
+      PDF pages 1-2 (cover, table of contents) have no printed page number.
+      PDF pages 19, 25, 26 are image-only (illustrative item specifications) -
+      OCR candidates, content not in text layer.

@@ -1,0 +1,34 @@
+# Knowledge-source manifest — authoritative metadata for ingestion (FR-01, FR-12).
+# Two volumes, one survey: exercises multi-document manifest support.
+
+survey_id: nhis_2026
+survey_name: "National Household Income Survey (NHIS) 2026"
+round: "April 2026 - March 2027"
+agency: "Ministry of Statistics and Programme Implementation (MoSPI)"
+
+documents:
+  - document_id: instructions_vol1
+    file: "NHIS2026_V_I_Final.pdf"
+    title: "Instructions to Field Staff, Vol. I: National Household Income Survey, 2026"
+    version: "v1.0"
+    effective_date: "2026-02"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      175 PDF pages. Bilingual (Hindi/English) cover; Hindi in legacy font
+      encoding extracts garbled - cover pages are front matter and excluded
+      from chunks. Printed page numbers are letter-prefixed (A-1, B-3, C-40,
+      D-42). Running header varies by chapter (10pt) - stripped positionally.
+      Body 12pt, headings 18pt (chapter headings are NOT bold in this volume).
+
+  - document_id: schedules_vol2
+    file: "NHIS2026_V_II_Final.pdf"
+    title: "Schedules 0.0 and NHIS2026, Vol. II: National Household Income Survey, 2026"
+    version: "v1.0"
+    effective_date: "2026-02"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      33 PDF pages. Schedule/questionnaire volume, mostly tabular (27 of 33
+      pages have tables). Body 10pt, headings 12-14pt bold. Pipe-style printed
+      page footers (N | P a g e). Pages 1-2 and 12 lack printed page numbers.

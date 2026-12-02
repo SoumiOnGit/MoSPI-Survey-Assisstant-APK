@@ -1,0 +1,17 @@
+﻿survey_id: ufs
+survey_name: "Urban Frame Survey (UFS)"
+round: "Guidelines document; phase details refer to 2017-2022"
+agency: "Ministry of Statistics and Programme Implementation (MoSPI)"
+
+documents:
+  - document_id: guidelines
+    file: "Guidelines_UFS.pdf"
+    title: "Urban Frame Survey: Guidelines"
+    version: "September 2023"
+    effective_date: "2023-09"
+    issuer: "National Sample Survey Office (NSSO), MoSPI"
+    language: en
+    notes: >-
+      5 PDF pages. Covers the urban sampling frame and UFS methodology.
+      References the 2017-2022 phase; verify applicability to current
+      operational procedures before relying on it for current rules.

@@ -1,0 +1,118 @@
+{
+  "survey_id": "cpi_2024",
+  "built_at": "2026-12-01T07:27:25+00:00",
+  "pipeline": "backend.ingestion v1 (extract/clean/structure/chunk)",
+  "documents": [
+    {
+      "document_id": "field_manual",
+      "file": "CPI 2024 - Instruction Manual for Field Officials.pdf",
+      "sha256": "1827b524c03e0de9e385f0b952310afad3026eb3442de10df97dee725df52899",
+      "n_pages": 78,
+      "body_size_pt": 13.0,
+      "n_segments": 220,
+      "n_chunks": 123,
+      "chunk_stats": {
+        "total": 123,
+        "by_kind": {
+          "chapter": 10,
+          "clause": 71,
+          "table": 8,
+          "image_page": 3,
+          "faq_topic": 2,
+          "faq_qa": 29
+        },
+        "max_chars": 2151,
+        "oversized_splits": 3
+      },
+      "chapters": [
+        {
+          "title": "Chapter I: Introduction",
+          "printed_page": 1
+        },
+        {
+          "title": "Chapter II- Market Survey",
+          "printed_page": 7
+        },
+        {
+          "title": "Chapter III: Price collection modules",
+          "printed_page": 11
+        },
+        {
+          "title": "Chapter IV: Market Price Collection",
+          "printed_page": 14
+        },
+        {
+          "title": "Chapter V: Online price collection",
+          "printed_page": 31
+        },
+        {
+          "title": "Chapter VI: House Rent",
+          "printed_page": 34
+        },
+        {
+          "title": "Chapter VII: Air Fare (Online Platforms)",
+          "printed_page": 45
+        },
+        {
+          "title": "Chapter VIII: PDS Items",
+          "printed_page": 51
+        },
+        {
+          "title": "Chapter IX: Electricity",
+          "printed_page": 52
+        },
+        {
+          "title": "FAQs",
+          "printed_page": 55
+        }
+      ],
+      "image_only_pages": [
+        19,
+        25,
+        26
+      ],
+      "thin_text_pages": [
+        2,
+        30,
+        35,
+        51,
+        52,
+        55,
+        56
+      ],
+      "table_pages": [
+        2,
+        15,
+        30,
+        35,
+        44,
+        51,
+        52,
+        55,
+        56,
+        78
+      ],
+      "printed_page_offset": {
+        "offset": -2,
+        "pages": 76
+      },
+      "letter_printed_pages": 0,
+      "pages_without_printed_page": [
+        1,
+        2
+      ]
+    }
+  ],
+  "totals": {
+    "pages": 78,
+    "chunks": 123,
+    "chunks_by_kind": {
+      "chapter": 10,
+      "clause": 71,
+      "table": 8,
+      "image_page": 3,
+      "faq_topic": 2,
+      "faq_qa": 29
+    }
+  }
+}

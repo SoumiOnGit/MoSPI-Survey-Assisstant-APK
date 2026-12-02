@@ -1,0 +1,43 @@
+﻿survey_id: nss_81_2026
+survey_name: "Socio-Economic Survey, NSS 81st Round"
+round: "July 2026 - June 2027"
+agency: "Ministry of Statistics and Programme Implementation (MoSPI)"
+
+documents:
+  - document_id: instructions_vol1
+    file: "81st Round_V_I_Final.pdf"
+    title: "Instructions to Field Staff, Volume I: NSS 81st Round Socio-Economic Survey"
+    version: "May 2026"
+    effective_date: "2026-07"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      279 PDF pages. Covers concepts, definitions, procedures, household listing,
+      Land and Livestock Holding, and Situation Assessment Survey. Bilingual
+      cover and body; some Hindi text uses legacy encoding. PDF page 37 has
+      unusually thin extractable text.
+
+  - document_id: instructions_vol2
+    file: "81st Round_V_II_2.pdf"
+    title: "Instructions to Field Staff, Volume II: Schedules of Enquiry, NSS 81st Round"
+    version: "May 2026"
+    effective_date: "2026-07"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      71 PDF pages. Contains survey schedules including Schedule 0.0,
+      Schedule 33.1 and Schedule 18.2. Bilingual; some Hindi text uses
+      legacy encoding. PDF pages 5, 7, 11, 62 and 71 have thin extractable text.
+
+  - document_id: migration_particulars
+    file: "Migration Particulars_Vol_III.pdf"
+    title: "Instructions to Field Staff: Migration Particulars, NSS 81st Round"
+    version: "June 2026"
+    effective_date: "2026-07"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      135 PDF pages. Covers design, concepts, definitions, procedures and
+      Schedule 10.3 for Migration Particulars. Cover identifies the manual
+      as Volume I & II. PDF pages 2, 4, 6, 26, 88 and 134 have no extractable
+      text; pages 119-121 have thin text.

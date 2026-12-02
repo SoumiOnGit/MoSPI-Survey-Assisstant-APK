@@ -1,0 +1,8 @@
+{
+  "source_repo": "sentence-transformers/all-MiniLM-L6-v2",
+  "max_seq_length": 256,
+  "hidden_size": 384,
+  "pooling": "mean(attention_mask) + L2 normalize",
+  "opset": 17,
+  "torch": "2.14.1+cpu"
+}
