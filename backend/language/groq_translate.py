@@ -39,12 +39,16 @@ _PREFIX = re.compile(
     re.IGNORECASE,
 )
 
-_SYSTEM = (
-    "You are a precise {src}-to-{tgt} translation engine for Indian official "
-    "survey manuals (MoSPI/NSS). Translate the user's text into {tgt}. "
+# One user message, no system role: the Groq client folds system prompts into
+# the user turn (gpt-oss guidance), and a model that sees "translate the user's
+# text" followed by that instruction will translate the instruction itself.
+# Explicit delimiters make the payload unambiguous on every provider.
+_PROMPT = (
+    "Translate the text between <source> and </source> from {src} to {tgt}. "
     "Preserve numbers, dates, acronyms, units and names exactly; do not add, "
     "omit or explain anything. Return only the {tgt} translation, with no "
-    "preamble, notes, quotes or language labels."
+    "preamble, notes, quotes or language labels.\n\n"
+    "<source>\n{text}\n</source>"
 )
 
 
@@ -95,10 +99,10 @@ class GroqTranslator:
     # ------------------------------------------------------------ translation
     def _call(self, text: str, direction: str) -> str:
         src, tgt = _DIRECTIONS[direction]
-        messages = [
-            {"role": "system", "content": _SYSTEM.format(src=src, tgt=tgt)},
-            {"role": "user", "content": text},
-        ]
+        messages = [{
+            "role": "user",
+            "content": _PROMPT.format(src=src, tgt=tgt, text=text),
+        }]
         client = self._get_client()
         try:
             if hasattr(client, "chat_with_meta"):
