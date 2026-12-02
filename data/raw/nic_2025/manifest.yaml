@@ -1,0 +1,25 @@
+# Knowledge-source manifest — authoritative metadata for ingestion (FR-01, FR-12).
+# Paths are relative to this manifest's folder. Keep records when replacing manuals.
+#
+# `aliases` is explicit on purpose: the default derivation would claim the bare
+# acronym "NIC", which would make every PLFS/NSS question that mentions an
+# industry code look like a request for a different survey.
+
+survey_id: nic_2025
+survey_name: "National Industrial Classification (NIC) 2025"
+round: "2025 edition"
+agency: "Ministry of Statistics and Programme Implementation (MoSPI)"
+aliases: ["NIC 2025", "National Industrial Classification 2025"]
+
+documents:
+  - document_id: nic_2025
+    file: "NIC 2025.pdf"
+    title: "National Industrial Classification 2025 (All Economic Activities)"
+    version: "2025"
+    effective_date: "2025"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      322 PDF pages. Industry code list covering all economic activities,
+      used to assign the industry code in NSS and PLFS schedules. Code tables,
+      so citations are page-level rather than clause-level.

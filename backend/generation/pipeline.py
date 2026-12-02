@@ -50,13 +50,23 @@ def load_survey_scopes(raw_dir: str) -> dict[str, dict]:
     Aliases are the acronym declared in the survey name (``CPI``) plus the
     survey_id prefix — enough to catch "the CPI rent schedule" when the NHIS
     manual is selected, without a hardcoded survey registry.
+
+    A manifest may declare ``aliases:`` explicitly. Reference works such as the
+    NIC and NCO code lists would otherwise claim the bare acronym ("NIC"),
+    which would refuse every PLFS/NSS question that mentions an industry code.
     """
     scopes: dict[str, dict] = {}
     for manifest in sorted(Path(raw_dir).glob("*/manifest.yaml")):
         data = yaml.safe_load(manifest.read_text(encoding="utf-8")) or {}
         survey_id = data.get("survey_id", manifest.parent.name)
         name = data.get("survey_name", survey_id)
-        aliases = {survey_id.split("_")[0].upper()} | set(_ACRONYM.findall(name))
+        declared = data.get("aliases")
+        if declared is None:
+            aliases = ({survey_id.split("_")[0].upper()}
+                       | set(_ACRONYM.findall(name)))
+        else:
+            aliases = {str(a).strip().upper() for a in declared
+                       if str(a).strip()}
         scopes[survey_id] = {"name": name, "aliases": sorted(aliases)}
     return scopes
 

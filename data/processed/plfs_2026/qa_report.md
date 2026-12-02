@@ -2,7 +2,7 @@
 
 - **Survey ID:** plfs_2026
 - **Round:** January 2026 - December 2026
-- **Built (UTC):** 2026-11-19T05:16:06+00:00
+- **Built (UTC):** 2026-12-02T15:45:24+00:00
 
 Check each item below against the original PDF, **especially tables and exception clauses** (PRD FR-01, milestone M1/M2).
 
@@ -53,6 +53,31 @@ Open the original PDF at the pages above and compare against `pages.jsonl` (fiel
 | Image-only pages (content NOT in text layer) | none | ☐ reviewed |
 | Thin-text pages | [2, 4, 7, 8, 12] | ☐ reviewed |
 | Pages with tables (compare rows/cells to original) | [1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 13] | ☐ reviewed |
+
+### Sample spot-checks
+
+Open the original PDF at the pages above and compare against `pages.jsonl` (field `text`) for the same pdf_page.
+
+## instructions_vol2 — `PLFS_INSTRUCTION MANUAL_VOL_II.pdf`
+
+- SHA-256: `05b57723b6a77930…`
+- Pages: 31 | body font: 10.1pt | chunks: 45
+- Printed-page offset (printed − pdf): **-10** on 13 pages
+- Letter-style printed pages (e.g. A-1): 0
+- Pages without printed page number: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+### Chapters detected
+
+| Chapter | Printed page |
+|---|---|
+
+### Manual verification checklist
+
+| Item | Pages (pdf) | Status |
+|---|---|---|
+| Image-only pages (content NOT in text layer) | none | ☐ reviewed |
+| Thin-text pages | [2, 4, 5, 6, 7, 8, 9, 10, 12, 14, 17, 18, 22, 25, 28, 29, 30] | ☐ reviewed |
+| Pages with tables (compare rows/cells to original) | [3, 4, 8, 9, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31] | ☐ reviewed |
 
 ### Sample spot-checks
 

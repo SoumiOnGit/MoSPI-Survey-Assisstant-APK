@@ -25,3 +25,16 @@ documents:
     notes: >-
       13 PDF pages. First-visit questionnaire for the January-December
       2026 PLFS period. Complete extractable text layer.
+
+  - document_id: instructions_vol2
+    file: "PLFS_INSTRUCTION MANUAL_VOL_II.pdf"
+    title: "Instructions to Field Staff, Volume II: Schedules of Enquiry, Periodic Labour Force Survey"
+    version: "January 2026"
+    effective_date: "2026-01"
+    issuer: "National Statistics Office (NSO), MoSPI"
+    language: en
+    notes: >-
+      31 PDF pages. Volume II carries the schedules of enquiry (Schedule 0.0
+      and Schedule 10.4 block layout) for the January-December 2026 PLFS
+      round. Bilingual page headers, English body text. PDF page 2 has no
+      extractable text.

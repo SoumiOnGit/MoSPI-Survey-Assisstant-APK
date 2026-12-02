@@ -1,0 +1,25 @@
+# Knowledge-source manifest — authoritative metadata for ingestion (FR-01, FR-12).
+# Paths are relative to this manifest's folder. Keep records when replacing manuals.
+#
+# `aliases` is explicit on purpose: the default derivation would claim the bare
+# acronym "NCO", which would make every question that mentions an occupation
+# code look like a request for a different survey.
+
+survey_id: nco_2015
+survey_name: "National Classification of Occupations (NCO) 2015"
+round: "2015 edition"
+agency: "Ministry of Labour & Employment, Directorate General of Employment, Government of India"
+aliases: ["NCO 2015", "National Classification of Occupations 2015"]
+
+documents:
+  - document_id: nco_2015_vol1
+    file: "national classification of occupations _vol i- 2015.pdf"
+    title: "National Classification of Occupations 2015 (Code Structure), Volume I"
+    version: "2015"
+    effective_date: "2015"
+    issuer: "Directorate General of Employment, Ministry of Labour & Employment"
+    language: en
+    notes: >-
+      384 PDF pages. Volume I is the code structure: division, group, family
+      and occupation codes with titles. Code tables, so citations are
+      page-level rather than clause-level.
