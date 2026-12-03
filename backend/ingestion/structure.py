@@ -69,15 +69,36 @@ def _is_chapter_heading(ln, body_size: float) -> bool:
     """Top-level structural heading.
 
     Two signatures seen across MoSPI manuals:
-    - large text (body + 4pt or more) containing Chapter/Appendix/... keywords
-      (works even when the heading is NOT bold, as in NHIS Vol. I)
-    - large BOLD short line without a leading number (e.g. CPI's "FAQs")
+    - large text (body + 2pt or more) containing Chapter/Appendix/... keywords
+      (works even when the heading is NOT bold, as in NHIS Vol. I; ASUSE and
+      ASISSE headings sit only ~3pt above body, so +4 missed them)
+    - large BOLD short line without a leading number (e.g. CPI's "FAQs").
+      Restricted to the top of the page: mid-page bold display lines such as
+      "Item 6: Others (Derivatives, options, futures, ...)" are not chapters.
     """
-    if not (ln.size >= body_size + 4 and len(ln.text) < 120):
+    t = ln.text.strip()
+    if len(t) >= 120:
         return False
-    if CHAPTER_RE.match(ln.text.strip()):
+    if ln.size >= body_size + 2 and CHAPTER_RE.match(t):
         return True
-    return ln.bold and not ln.text.strip()[:1].isdigit()
+    # All-caps display heading lower on the page (NCO's "CONCORDANCE TABLE"
+    # and "ALPHABETICAL INDEX" sit ~300pt down). Mixed-case mid-page bold
+    # lines are row labels ("Derivatives / Options"), not chapters.
+    if (
+        ln.bold
+        and not ln.in_table
+        and ln.size >= body_size + 4
+        and len(t) <= 40
+        and t.isupper()
+        and not t[:1].isdigit()
+    ):
+        return True
+    return (
+        ln.bold
+        and ln.size >= body_size + 4
+        and ln.y0 <= 150
+        and not t[:1].isdigit()
+    )
 
 
 def _is_faq_topic(ln, body_size: float) -> bool:

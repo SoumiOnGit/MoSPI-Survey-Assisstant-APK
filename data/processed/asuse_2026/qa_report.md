@@ -2,14 +2,14 @@
 
 - **Survey ID:** asuse_2026
 - **Round:** January 2026 - December 2026
-- **Built (UTC):** 2026-11-19T05:12:59+00:00
+- **Built (UTC):** 2026-12-03T07:32:32+00:00
 
 Check each item below against the original PDF, **especially tables and exception clauses** (PRD FR-01, milestone M1/M2).
 
 ## instructions_vol1 — `ASUSE_2026_vol_I.pdf`
 
 - SHA-256: `f5ec9da9a1704e6f…`
-- Pages: 228 | body font: 11.3pt | chunks: 561
+- Pages: 228 | body font: 11.3pt | chunks: 553
 - Printed-page offset (printed − pdf): **-3** on 112 pages
 - Letter-style printed pages (e.g. A-1): 52
 - Pages without printed page number: [1, 2, 3, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 77, 78, 79, 80, 81, 82, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 228]
@@ -18,6 +18,10 @@ Check each item below against the original PDF, **especially tables and exceptio
 
 | Chapter | Printed page |
 |---|---|
+| Chapter One | 1 |
+| Chapter Two | None |
+| Chapter Three | 80 |
+| Appendix -III | C-1 |
 
 ### Manual verification checklist
 

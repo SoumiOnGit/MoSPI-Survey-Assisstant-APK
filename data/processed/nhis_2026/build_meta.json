@@ -1,6 +1,6 @@
 {
   "survey_id": "nhis_2026",
-  "built_at": "2026-12-01T07:27:55+00:00",
+  "built_at": "2026-12-03T07:56:59+00:00",
   "pipeline": "backend.ingestion v1 (extract/clean/structure/chunk)",
   "documents": [
     {
@@ -124,37 +124,25 @@
       "sha256": "0875d5f1328127b72f9e6b5d2e083ecc4674db538e236923892d0358b6e597ee",
       "n_pages": 33,
       "body_size_pt": 10.0,
-      "n_segments": 82,
-      "n_chunks": 58,
+      "n_segments": 78,
+      "n_chunks": 54,
       "chunk_stats": {
-        "total": 58,
+        "total": 54,
         "by_kind": {
-          "clause": 10,
+          "clause": 9,
           "table": 38,
-          "chapter": 10
+          "chapter": 7
         },
         "max_chars": 2146,
         "oversized_splits": 5
       },
       "chapters": [
         {
-          "title": "Block 1: Identification of sample household",
-          "printed_page": null
-        },
-        {
           "title": "Block 4: Household characteristics",
           "printed_page": 4
         },
         {
           "title": "Block 5: Income from Employment – regular wage/salary",
-          "printed_page": 6
-        },
-        {
-          "title": "Block 6: Income from Employment – casual work",
-          "printed_page": 6
-        },
-        {
-          "title": "C: Casual worker",
           "printed_page": 6
         },
         {
@@ -247,10 +235,10 @@
   ],
   "totals": {
     "pages": 208,
-    "chunks": 403,
+    "chunks": 399,
     "chunks_by_kind": {
-      "chapter": 13,
-      "clause": 292,
+      "chapter": 10,
+      "clause": 291,
       "table": 98
     }
   }

@@ -1,6 +1,6 @@
 {
   "survey_id": "asisse_2026",
-  "built_at": "2026-11-19T05:11:28+00:00",
+  "built_at": "2026-12-03T07:31:45+00:00",
   "pipeline": "backend.ingestion v1 (extract/clean/structure/chunk)",
   "documents": [
     {
@@ -9,22 +9,30 @@
       "sha256": "d56625132ff39d2301f6eb754e5da4025d0c7fa0e9dff07e436836d9d6e2b2a9",
       "n_pages": 334,
       "body_size_pt": 12.0,
-      "n_segments": 892,
-      "n_chunks": 663,
+      "n_segments": 896,
+      "n_chunks": 469,
       "chunk_stats": {
-        "total": 663,
+        "total": 469,
         "by_kind": {
-          "chapter": 1,
-          "clause": 404,
-          "table": 258
+          "chapter": 3,
+          "clause": 191,
+          "table": 275
         },
-        "max_chars": 2152,
-        "oversized_splits": 4
+        "max_chars": 2110,
+        "oversized_splits": 3
       },
       "chapters": [
         {
           "title": "Annual Survey of Incorporated Services Sector Enterprises",
           "printed_page": 1
+        },
+        {
+          "title": "Chapter One",
+          "printed_page": 1
+        },
+        {
+          "title": "Chapter Two",
+          "printed_page": 11
         }
       ],
       "image_only_pages": [],
@@ -720,11 +728,11 @@
   ],
   "totals": {
     "pages": 348,
-    "chunks": 680,
+    "chunks": 486,
     "chunks_by_kind": {
-      "chapter": 1,
-      "clause": 404,
-      "table": 275
+      "chapter": 3,
+      "clause": 191,
+      "table": 292
     }
   }
 }

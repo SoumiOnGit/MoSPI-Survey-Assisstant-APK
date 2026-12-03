@@ -2,7 +2,7 @@
 
 - **Survey ID:** nhis_2026
 - **Round:** April 2026 - March 2027
-- **Built (UTC):** 2026-12-01T07:27:55+00:00
+- **Built (UTC):** 2026-12-03T07:56:59+00:00
 
 Check each item below against the original PDF, **especially tables and exception clauses** (PRD FR-01, milestone M1/M2).
 
@@ -37,7 +37,7 @@ Open the original PDF at the pages above and compare against `pages.jsonl` (fiel
 ## schedules_vol2 — `NHIS2026_V_II_Final.pdf`
 
 - SHA-256: `0875d5f1328127b7…`
-- Pages: 33 | body font: 10.0pt | chunks: 58
+- Pages: 33 | body font: 10.0pt | chunks: 54
 - Printed-page offset (printed − pdf): **-11** on 21 pages
 - Letter-style printed pages (e.g. A-1): 0
 - Pages without printed page number: [1, 2, 12]
@@ -46,11 +46,8 @@ Open the original PDF at the pages above and compare against `pages.jsonl` (fiel
 
 | Chapter | Printed page |
 |---|---|
-| Block 1: Identification of sample household | None |
 | Block 4: Household characteristics | 4 |
 | Block 5: Income from Employment – regular wage/salary | 6 |
-| Block 6: Income from Employment – casual work | 6 |
-| C: Casual worker | 6 |
 | Block 7: Income from Self-employment | 7 |
 | Block 8: Income from Transfer receipts | 12 |
 | Block 9: Income from Asset | 14 |

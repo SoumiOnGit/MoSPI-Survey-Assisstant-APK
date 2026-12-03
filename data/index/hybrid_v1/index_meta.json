@@ -1,24 +1,24 @@
 {
   "model_name": "sentence-transformers/all-MiniLM-L6-v2",
   "dimension": 384,
-  "ntotal": 4444,
+  "ntotal": 4245,
   "sources": [
     {
       "survey_id": "asisse_2026",
       "chunks_file": "C:\\Users\\soumi\\Downloads\\MoSPI_Survey_Assistant_APK\\MoSPI\\data\\processed\\asisse_2026\\chunks.jsonl",
-      "sha256": "262c9c72d632070e6c866cfb356e2ff414bd40baacfd99f9c4c4a79251b8c62f",
-      "n_chunks": 680
+      "sha256": "6e64a8b85ddd7b48068420160d3d0cd8713ce63d80af80fdb0572caf63cba655",
+      "n_chunks": 486
     },
     {
       "survey_id": "asuse_2026",
       "chunks_file": "C:\\Users\\soumi\\Downloads\\MoSPI_Survey_Assistant_APK\\MoSPI\\data\\processed\\asuse_2026\\chunks.jsonl",
-      "sha256": "0926806c269c5a71634820e5596cb74b65098b35c8652ceb9e92453cc8f016ce",
-      "n_chunks": 628
+      "sha256": "0bd5d7d03599290b2d63162cec0ae17734c8674d7bb5deb1581fde0909f77318",
+      "n_chunks": 620
     },
     {
       "survey_id": "cpi_2024",
       "chunks_file": "C:\\Users\\soumi\\Downloads\\MoSPI_Survey_Assistant_APK\\MoSPI\\data\\processed\\cpi_2024\\chunks.jsonl",
-      "sha256": "8b5019ebd19570c00cfdb68773f61f3633351475d9ffbf425eea64506e0de30d",
+      "sha256": "0541b02bb7d428b20a0f9356d948b06b418f87fbe0436c149ad8da4c63203363",
       "n_chunks": 123
     },
     {
@@ -30,25 +30,25 @@
     {
       "survey_id": "nhis_2026",
       "chunks_file": "C:\\Users\\soumi\\Downloads\\MoSPI_Survey_Assistant_APK\\MoSPI\\data\\processed\\nhis_2026\\chunks.jsonl",
-      "sha256": "5869fd31fb5fd4f9d93efe72ce8a0b917f40202638a8de34977cda33d0130d4e",
-      "n_chunks": 403
+      "sha256": "39fa0d7372d34f6f7de565e25e56de797e0d8414cbc5f8642d93fb50ca8e1378",
+      "n_chunks": 399
     },
     {
       "survey_id": "nic_2025",
       "chunks_file": "C:\\Users\\soumi\\Downloads\\MoSPI_Survey_Assistant_APK\\MoSPI\\data\\processed\\nic_2025\\chunks.jsonl",
-      "sha256": "90d9459577093aeecb5564d1659afa1f96f36ec92d50f6494d363c82a16ff759",
-      "n_chunks": 576
+      "sha256": "4a977a8e01722f9994b7107d9ba10a4d4fec3848720626e7fe5adca52611c663",
+      "n_chunks": 583
     },
     {
       "survey_id": "nss_81_2026",
       "chunks_file": "C:\\Users\\soumi\\Downloads\\MoSPI_Survey_Assistant_APK\\MoSPI\\data\\processed\\nss_81_2026\\chunks.jsonl",
-      "sha256": "83b05c6a172ccf5f02f76965f55a799445b78e5601b97a65208a2778fa7f0107",
+      "sha256": "5f9fed2a4c7e5f880db69144fd9d9ed5ce4d60e76ec9e9f79f9b5be6f5739e3d",
       "n_chunks": 987
     },
     {
       "survey_id": "plfs_2026",
       "chunks_file": "C:\\Users\\soumi\\Downloads\\MoSPI_Survey_Assistant_APK\\MoSPI\\data\\processed\\plfs_2026\\chunks.jsonl",
-      "sha256": "2bd2f8583f44430b9d4fed6a060c25775a3ccddcbd0d12ea6d07b10a42c2d93c",
+      "sha256": "3f7c4bd999ebe4b8868dc1a36ab3a0d584b0365e3d197c42a81851348a39a2f5",
       "n_chunks": 546
     },
     {

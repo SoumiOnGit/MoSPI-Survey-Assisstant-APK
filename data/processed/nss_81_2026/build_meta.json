@@ -1,6 +1,6 @@
 {
   "survey_id": "nss_81_2026",
-  "built_at": "2026-11-19T05:09:50+00:00",
+  "built_at": "2026-12-03T07:36:06+00:00",
   "pipeline": "backend.ingestion v1 (extract/clean/structure/chunk)",
   "documents": [
     {
@@ -14,12 +14,12 @@
       "chunk_stats": {
         "total": 631,
         "by_kind": {
-          "clause": 525,
           "chapter": 4,
+          "clause": 525,
           "table": 102
         },
         "max_chars": 2196,
-        "oversized_splits": 33
+        "oversized_splits": 34
       },
       "chapters": [
         {
@@ -35,8 +35,8 @@
           "printed_page": "C-1"
         },
         {
-          "title": "Derivatives / Options",
-          "printed_page": "D-35"
+          "title": "Chapter Four",
+          "printed_page": "D-1"
         }
       ],
       "image_only_pages": [],
@@ -647,8 +647,8 @@
     "pages": 485,
     "chunks": 987,
     "chunks_by_kind": {
-      "clause": 740,
       "chapter": 7,
+      "clause": 740,
       "table": 240
     }
   }

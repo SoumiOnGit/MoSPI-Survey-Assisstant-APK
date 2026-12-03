@@ -2,7 +2,7 @@
 
 - **Survey ID:** cpi_2024
 - **Round:** 2024 series (base revision)
-- **Built (UTC):** 2026-12-01T07:27:25+00:00
+- **Built (UTC):** 2026-12-03T07:56:25+00:00
 
 Check each item below against the original PDF, **especially tables and exception clauses** (PRD FR-01, milestone M1/M2).
 

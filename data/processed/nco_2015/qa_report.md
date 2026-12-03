@@ -2,7 +2,7 @@
 
 - **Survey ID:** nco_2015
 - **Round:** 2015 edition
-- **Built (UTC):** 2026-12-02T15:47:29+00:00
+- **Built (UTC):** 2026-12-03T07:33:27+00:00
 
 Check each item below against the original PDF, **especially tables and exception clauses** (PRD FR-01, milestone M1/M2).
 

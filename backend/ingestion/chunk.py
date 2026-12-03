@@ -27,6 +27,24 @@ CHUNK_TARGET_CHARS = 1200
 CHUNK_HARD_MAX = 2200      # a single clause longer than this gets split
 CHUNK_MIN_CHARS = 150      # merge tiny segments forward
 
+# A page label that reached the segment stream on its own ("A - 27", "C-3",
+# "8", "(NIC-2025)"). Some manuals repeat the printed page number as a text
+# line on image-heavy pages, where it becomes a segment with no instruction.
+_PAGE_LABEL_RE = re.compile(
+    r"^\(?[A-Z]?\s*[-–—]?\s*\d{1,4}(?:\s*[-–—/]\s*\d{1,4})?\)?$"
+)
+
+
+def _is_page_label(text: str) -> bool:
+    """True when a segment is only a page number, not instruction text."""
+    compact = " ".join(text.split())
+    if not compact:
+        return True
+    # Fewer than four letters cannot carry an instruction ("A - 27", "8").
+    if sum(ch.isalpha() for ch in compact) < 4:
+        return True
+    return bool(_PAGE_LABEL_RE.match(compact))
+
 
 @dataclass
 class Chunk:
@@ -152,6 +170,12 @@ def build_chunks(
             flush_buf()
             buf = [seg]
             flush_buf()
+            continue
+
+        # Page-label-only clause segments ("A - 27") carry no instruction and
+        # must never become retrievable chunks. Tables, chapters and image-page
+        # markers are structural and are never dropped here.
+        if seg.kind in ("clause", "faq_qa", "faq_topic") and _is_page_label(seg.text):
             continue
 
         seg_len = len(seg.text)

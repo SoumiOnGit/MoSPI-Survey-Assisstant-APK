@@ -2,7 +2,7 @@
 
 - **Survey ID:** nss_81_2026
 - **Round:** July 2026 - June 2027
-- **Built (UTC):** 2026-11-19T05:09:50+00:00
+- **Built (UTC):** 2026-12-03T07:36:06+00:00
 
 Check each item below against the original PDF, **especially tables and exception clauses** (PRD FR-01, milestone M1/M2).
 
@@ -21,7 +21,7 @@ Check each item below against the original PDF, **especially tables and exceptio
 | Chapter One | A-1 |
 | Chapter Two | B-1 |
 | Chapter Three | C-1 |
-| Derivatives / Options | D-35 |
+| Chapter Four | D-1 |
 
 ### Manual verification checklist
 

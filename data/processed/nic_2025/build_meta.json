@@ -1,6 +1,6 @@
 {
   "survey_id": "nic_2025",
-  "built_at": "2026-12-02T15:46:39+00:00",
+  "built_at": "2026-12-03T07:34:59+00:00",
   "pipeline": "backend.ingestion v1 (extract/clean/structure/chunk)",
   "documents": [
     {
@@ -9,13 +9,13 @@
       "sha256": "66bc2babc1e915b670b21a66d556c2933b97f72d9590a50cc535c5e9239fe709",
       "n_pages": 322,
       "body_size_pt": 10.2,
-      "n_segments": 1341,
-      "n_chunks": 576,
+      "n_segments": 1349,
+      "n_chunks": 583,
       "chunk_stats": {
-        "total": 576,
+        "total": 583,
         "by_kind": {
-          "chapter": 2,
-          "clause": 168,
+          "chapter": 6,
+          "clause": 171,
           "image_page": 6,
           "table": 400
         },
@@ -25,6 +25,22 @@
       "chapters": [
         {
           "title": "Officers of Economic Statistics Division",
+          "printed_page": null
+        },
+        {
+          "title": "PART - I",
+          "printed_page": null
+        },
+        {
+          "title": "PART-II",
+          "printed_page": null
+        },
+        {
+          "title": "PART-III",
+          "printed_page": null
+        },
+        {
+          "title": "PART-IV",
           "printed_page": null
         },
         {
@@ -657,10 +673,10 @@
   ],
   "totals": {
     "pages": 322,
-    "chunks": 576,
+    "chunks": 583,
     "chunks_by_kind": {
-      "chapter": 2,
-      "clause": 168,
+      "chapter": 6,
+      "clause": 171,
       "image_page": 6,
       "table": 400
     }

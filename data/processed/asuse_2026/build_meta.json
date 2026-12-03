@@ -1,6 +1,6 @@
 {
   "survey_id": "asuse_2026",
-  "built_at": "2026-11-19T05:12:59+00:00",
+  "built_at": "2026-12-03T07:32:32+00:00",
   "pipeline": "backend.ingestion v1 (extract/clean/structure/chunk)",
   "documents": [
     {
@@ -9,18 +9,36 @@
       "sha256": "f5ec9da9a1704e6f0be88f2bea96cd841e832da618ff73cdd06358e17eb7860f",
       "n_pages": 228,
       "body_size_pt": 11.3,
-      "n_segments": 823,
-      "n_chunks": 561,
+      "n_segments": 827,
+      "n_chunks": 553,
       "chunk_stats": {
-        "total": 561,
+        "total": 553,
         "by_kind": {
-          "clause": 423,
-          "table": 138
+          "chapter": 4,
+          "clause": 409,
+          "table": 140
         },
         "max_chars": 2197,
         "oversized_splits": 39
       },
-      "chapters": [],
+      "chapters": [
+        {
+          "title": "Chapter One",
+          "printed_page": 1
+        },
+        {
+          "title": "Chapter Two",
+          "printed_page": null
+        },
+        {
+          "title": "Chapter Three",
+          "printed_page": 80
+        },
+        {
+          "title": "Appendix -III",
+          "printed_page": "C-1"
+        }
+      ],
       "image_only_pages": [],
       "thin_text_pages": [
         7,
@@ -378,10 +396,11 @@
   ],
   "totals": {
     "pages": 266,
-    "chunks": 628,
+    "chunks": 620,
     "chunks_by_kind": {
-      "clause": 433,
-      "table": 195
+      "chapter": 4,
+      "clause": 419,
+      "table": 197
     }
   }
 }

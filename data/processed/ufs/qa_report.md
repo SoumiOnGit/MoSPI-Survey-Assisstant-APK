@@ -2,7 +2,7 @@
 
 - **Survey ID:** ufs
 - **Round:** Guidelines document; phase details refer to 2017-2022
-- **Built (UTC):** 2026-11-19T05:16:44+00:00
+- **Built (UTC):** 2026-12-03T07:36:55+00:00
 
 Check each item below against the original PDF, **especially tables and exception clauses** (PRD FR-01, milestone M1/M2).
 

@@ -1,6 +1,6 @@
 {
   "survey_id": "plfs_2026",
-  "built_at": "2026-12-02T15:45:24+00:00",
+  "built_at": "2026-12-03T07:36:54+00:00",
   "pipeline": "backend.ingestion v1 (extract/clean/structure/chunk)",
   "documents": [
     {
@@ -9,13 +9,13 @@
       "sha256": "3a3b517b07552a8b2611394b07d240142c751b81bad74079d199e3284fc55cb3",
       "n_pages": 226,
       "body_size_pt": 11.9,
-      "n_segments": 515,
-      "n_chunks": 478,
+      "n_segments": 517,
+      "n_chunks": 479,
       "chunk_stats": {
-        "total": 478,
+        "total": 479,
         "by_kind": {
           "clause": 332,
-          "chapter": 2,
+          "chapter": 3,
           "table": 143,
           "image_page": 1
         },
@@ -30,6 +30,10 @@
         {
           "title": "Chapter Two",
           "printed_page": "B-1"
+        },
+        {
+          "title": "Chapter Three",
+          "printed_page": "C-1"
         }
       ],
       "image_only_pages": [
@@ -284,11 +288,11 @@
       "n_pages": 31,
       "body_size_pt": 10.1,
       "n_segments": 49,
-      "n_chunks": 45,
+      "n_chunks": 44,
       "chunk_stats": {
-        "total": 45,
+        "total": 44,
         "by_kind": {
-          "clause": 19,
+          "clause": 18,
           "table": 26
         },
         "max_chars": 2140,
@@ -363,8 +367,8 @@
     "pages": 270,
     "chunks": 546,
     "chunks_by_kind": {
-      "clause": 362,
-      "chapter": 2,
+      "clause": 361,
+      "chapter": 3,
       "table": 181,
       "image_page": 1
     }

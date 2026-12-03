@@ -2,14 +2,14 @@
 
 - **Survey ID:** plfs_2026
 - **Round:** January 2026 - December 2026
-- **Built (UTC):** 2026-12-02T15:45:24+00:00
+- **Built (UTC):** 2026-12-03T07:36:54+00:00
 
 Check each item below against the original PDF, **especially tables and exception clauses** (PRD FR-01, milestone M1/M2).
 
 ## instructions_vol1 — `PLFS_INSTRUCTION MANUAL_VOL_I (2).pdf`
 
 - SHA-256: `3a3b517b07552a8b…`
-- Pages: 226 | body font: 11.9pt | chunks: 478
+- Pages: 226 | body font: 11.9pt | chunks: 479
 - Printed-page offset (printed − pdf): **None** on 0 pages
 - Letter-style printed pages (e.g. A-1): 218
 - Pages without printed page number: [1, 2, 3, 4, 5, 6, 225, 226]
@@ -20,6 +20,7 @@ Check each item below against the original PDF, **especially tables and exceptio
 |---|---|
 | Chapter One | A-1 |
 | Chapter Two | B-1 |
+| Chapter Three | C-1 |
 
 ### Manual verification checklist
 
@@ -61,7 +62,7 @@ Open the original PDF at the pages above and compare against `pages.jsonl` (fiel
 ## instructions_vol2 — `PLFS_INSTRUCTION MANUAL_VOL_II.pdf`
 
 - SHA-256: `05b57723b6a77930…`
-- Pages: 31 | body font: 10.1pt | chunks: 45
+- Pages: 31 | body font: 10.1pt | chunks: 44
 - Printed-page offset (printed − pdf): **-10** on 13 pages
 - Letter-style printed pages (e.g. A-1): 0
 - Pages without printed page number: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
