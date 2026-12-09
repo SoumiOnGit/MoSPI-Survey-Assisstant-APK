@@ -31,5 +31,9 @@ services:
         value: "120"
       - key: MOSPI_LLM_NUM_PREDICT
         value: "320"
+      # Four-section answers were being cut mid-sentence at 600 tokens
+      # (8 truncated answers in the 97-item bank); 900 leaves headroom.
+      - key: MOSPI_HOSTED_LLM_MAX_TOKENS
+        value: "900"
       - key: MOSPI_CACHE
         value: "1"

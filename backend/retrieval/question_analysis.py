@@ -96,6 +96,24 @@ _QUANTITY_RE = re.compile(
     re.I,
 )
 
+# "How is the major activity determined ...?" must be able to reach the
+# manual's own rule paragraph, which is phrased "For determination of the
+# major activity ...".  Without this the original wording ranks definition
+# and mixed-activity paragraphs first and the operative rule never enters the
+# evidence set (measured on ASISSE-05, where section 13.6 was absent from the
+# top 15).
+_DETERMINATION_RE = re.compile(
+    r"\bhow\s+(?:is|are|should|will|do|does|can)\s+(.{3,120}?)\s+"
+    r"(?:determined|identified|decided|calculated|derived|computed|"
+    r"established|selected|chosen|fixed|worked\s+out|ascertained)\b",
+    re.I,
+)
+# The variant keeps only the head of the topic: appending "of an enterprise"
+# pulls the enterprise/establishment definition paragraphs ahead of the rule
+# paragraph the question is actually about.
+_TOPIC_CUT_RE = re.compile(
+    r"\s+(?:of|for|in|on|with|by|to|during|under|per)\b", re.I)
+
 
 @dataclass(frozen=True)
 class QueryVariant:
@@ -228,7 +246,15 @@ def _variants(question: str, conditions: tuple[str, ...],
     if conditions:
         add(f"{question} condition applies only if provided that exception",
             "condition")
-    return tuple(out[:3])
+    # A "how is X determined" question gets the manual's own phrasing for the
+    # rule that decides X; it never replaces the original query.
+    match = _DETERMINATION_RE.search(question)
+    if match:
+        topic = _normalise(match.group(1)).strip(" ,.;:(")
+        head = _TOPIC_CUT_RE.split(topic, maxsplit=1)[0].strip(" ,.;:(")
+        if head and len(_content_words(head)) >= 1:
+            add(f"determination of {head} rule procedure", "determination")
+    return tuple(out[:4])
 
 
 def analyze_question(question: str) -> QuestionAnalysis:
@@ -276,6 +302,11 @@ def plan_queries(
     for subquestion in analysis.subquestions[:max(1, max_subquestions)]:
         queries.append(PlanQuery(subquestion, "subquestion", 0.8))
     for variant in analysis.variants:
-        queries.append(PlanQuery(variant.text, variant.role,
-                                 max(0.0, min(1.0, variant_weight))))
+        # A "determination of X" variant is a restatement of the question's
+        # intent in the manual's own phrasing, not qualifier vocabulary: it
+        # must be able to surface the rule paragraph the original wording
+        # misses, so it carries subquestion-level weight.
+        weight = (max(variant_weight, 0.8) if variant.role == "determination"
+                  else max(0.0, min(1.0, variant_weight)))
+        queries.append(PlanQuery(variant.text, variant.role, weight))
     return tuple(queries[:max(1, max_queries)])

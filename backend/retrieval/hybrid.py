@@ -49,6 +49,11 @@ DEFAULT_NEIGHBOR_ANCHORS = 2
 DEFAULT_NEIGHBOR_FACTOR = 0.35
 DEFAULT_MAX_TOKENS = 4000
 
+# Retrieval roles that restate the question's intent in the manual's own
+# phrasing rather than appending qualifier vocabulary.  Their best passage
+# gets a guaranteed direct slot in the evidence set (see search_plan).
+_GUARANTEED_ROLES = ("determination",)
+
 
 @dataclass
 class SearchResult:
@@ -389,11 +394,16 @@ class Retriever:
 
         acc: dict[int, dict] = {}
         raw_hits = 0
+        # Rank-1 hit of each intent-restating variant query; results arrive in
+        # ranked order, so the first hit seen for the role is its own top pick.
+        role_top: dict[str, int] = {}
         for text, role, weight in specs:
             for result in self._search_variant(
                     text, allowed, survey_id, candidate_k, semantic_weight,
                     timings):
                 raw_hits += 1
+                if role in _GUARANTEED_ROLES and role not in role_top:
+                    role_top[role] = result.chunk_index
                 contribution = weight * result.score
                 slot = acc.get(result.chunk_index)
                 if slot is None:
@@ -474,16 +484,54 @@ class Retriever:
             )
         direct_limit = max(direct_limit, min(int(top_k), len(merged)))
 
+        # An intent-restating variant ("determination of X") ranks the
+        # manual's own rule paragraph first, but a single weighted
+        # contribution rarely outranks the original wording counted twice
+        # (original + qualifier variant).  The best passage of such a variant
+        # therefore earns one guaranteed direct slot before score-based
+        # filling; without it the operative rule never enters the evidence
+        # set (measured on ASISSE-05, where section 13.6 was absent).
+        guaranteed: list[SearchResult] = []
+        by_index = {result.chunk_index: result for result in merged}
+        for role, index in role_top.items():
+            result = by_index.get(index)
+            if result is not None:
+                guaranteed.append(result)
+
         kept: list[SearchResult] = []
+        selected: set[int] = set()
         mandatory = min(int(top_k), len(merged))
-        for result in merged:
-            if len(kept) >= direct_limit:
+        # Evidence is presented in plan-score order, not selection order.
+        order = {result.chunk_index: i for i, result in enumerate(merged)}
+        # A guaranteed passage that already lands inside the score-based top
+        # needs no extra room; one below it earns a slot beyond direct_limit,
+        # so the guarantee adds the rule paragraph without displacing the
+        # original query's own leaders.  Neighbour expansion still respects
+        # the overall budget.
+        limit = direct_limit + sum(
+            1 for result in guaranteed
+            if order[result.chunk_index] >= direct_limit)
+
+        def _fits(result: SearchResult) -> bool:
+            return (len(kept) < mandatory or
+                    self._estimated_tokens(
+                        [r.chunk for r in kept] + [result.chunk]) <= max_tokens)
+
+        for result in guaranteed:
+            if len(kept) >= limit:
                 break
-            if len(kept) >= mandatory:
-                if self._estimated_tokens(
-                        [r.chunk for r in kept] + [result.chunk]) > max_tokens:
-                    continue
+            if result.chunk_index in selected or not _fits(result):
+                continue
+            selected.add(result.chunk_index)
             kept.append(result)
+        for result in merged:
+            if len(kept) >= limit:
+                break
+            if result.chunk_index in selected or not _fits(result):
+                continue
+            selected.add(result.chunk_index)
+            kept.append(result)
+        kept.sort(key=lambda r: order[r.chunk_index])
         direct_results = kept
 
         floor_results = [
