@@ -24,7 +24,7 @@ import re
 from dataclasses import dataclass, field
 
 from .claims import (MARKER_RE, PARTIAL, SUPPORTED, UNSUPPORTED, Claim,
-                     assess_claim, split_claims)
+                     assess_claim, normalise_citation_markers, split_claims)
 
 VALIDATION_VERSION = 1
 
@@ -34,6 +34,10 @@ _SECONDARY_SECTION = "explanation"
 _QUALIFICATION = (
     "Some statements in this answer could not be fully verified against the "
     "cited passages; treat them as provisional and confirm them in the manual.")
+
+_SOFT_QUALIFICATION = (
+    "Some figures, terms or negations in this answer could not be matched "
+    "verbatim to the cited passages; cross-check them in the manual.")
 
 
 @dataclass
@@ -70,6 +74,8 @@ def _reason_warnings(reasons: list[str]) -> list[str]:
         elif (reason.startswith("citation_mismatch")
               or reason == "cited_passage_off_topic"):
             _push(out, "citation_mismatch")
+        elif reason == "citation_reassigned":
+            _push(out, "citation_reassigned")
         elif reason == "insufficient_overlap":
             _push(out, "unsupported_claim")
         elif reason in ("overlap_only", "citation_partially_relevant"):
@@ -87,6 +93,7 @@ def _claim_report(section: str, claim: Claim, verdict: dict,
         "citation_ids": list(claim.citation_ids),
         "support": verdict["support"],
         "reasons": list(verdict["reasons"]),
+        "soft_reasons": list(verdict.get("soft_reasons") or []),
     }
     if removed:
         item["removed"] = True
@@ -149,7 +156,8 @@ def validate_answer(sections: dict[str, str], passages: dict[int, str],
 
     ``passages`` maps citation id -> passage text for every retrieved passage.
     """
-    sections = dict(sections or {})
+    sections = {name: normalise_citation_markers(text or "")
+                for name, text in (sections or {}).items()}
     warnings: list[str] = []
     claims_report: list[dict] = []
 
@@ -197,16 +205,18 @@ def validate_answer(sections: dict[str, str], passages: dict[int, str],
             for warning in _reason_warnings(verdict["reasons"]):
                 _push(warnings, warning)
         _push(warnings, "unsupported_core_claim")
-        gap = "; ".join(claim.text for claim, _ in core_unsupported)[:400]
+        # Do not paste the generated answer into the warning: it looks like an
+        # answer shown inside an error box, and the old fixed 400-character cut
+        # produced a misleading ellipsis. The generated text stays in the
+        # validation report for audit; the user gets a neutral reason.
         limitation = (
-            "The generated answer could not be verified against the passages "
-            "it cites"
-            + (f": {gap}." if gap else ".")
-            + " No answer is shown. Please consult the manual or your "
-              "supervisor.")
+            "The available documentation does not establish this answer, so "
+            "it is not shown. Please check the cited manual section or consult "
+            "your supervisor.")
         return _abstain(sections, limitation, warnings, claims_report)
 
-    if any(v["support"] == PARTIAL for _, v in core_verdicts):
+    if any(v["support"] == PARTIAL and not c.is_interpretation
+           for c, v in core_verdicts):
         _push(warnings, "claim_partially_supported")
         existing = (sections.get("limitation") or "").strip()
         if existing and existing.upper() != "NONE":
@@ -237,8 +247,55 @@ def validate_answer(sections: dict[str, str], passages: dict[int, str],
         sections["application"] = _remove_spans(
             sections.get("application") or "", remove_spans)
 
+    # A partially supported EXPLANATION also needs the visible qualification,
+    # not just a warning code. This keeps the caveat below the answer.
+    existing = (sections.get("limitation") or "").strip()
+    if (any(v["support"] == PARTIAL and not c.is_interpretation
+            for c, v in secondary_verdicts)
+            and _QUALIFICATION not in existing):
+        _push(warnings, "claim_partially_supported")
+        if existing and existing.upper() != "NONE":
+            sections["limitation"] = f"{existing}\n\n{_QUALIFICATION}"
+        else:
+            sections["limitation"] = _QUALIFICATION
+        existing = sections["limitation"]
+
+    # Derived/scenario numbers and standard abbreviations are allowed (they are
+    # audited as soft reasons), but the user is told that they were not matched
+    # verbatim. This is a quiet qualification, never an abstention.
+    soft_details = [
+        reason
+        for _, verdict in core_verdicts + secondary_verdicts
+        if verdict["support"] != UNSUPPORTED
+        for reason in verdict.get("soft_reasons") or []
+        if reason.startswith(("number_mismatch", "date_mismatch",
+                              "unit_mismatch", "acronym_not_in_source",
+                              "negation_unverified"))
+    ]
+    if soft_details and _QUALIFICATION not in existing:
+        _push(warnings, "answer_contains_unverified_details")
+        if existing and existing.upper() != "NONE":
+            sections["limitation"] = f"{existing}\n\n{_SOFT_QUALIFICATION}"
+        else:
+            sections["limitation"] = _SOFT_QUALIFICATION
+
     # --------------------------------------------------------- final citations
-    used = _used_ids(sections, set(passages))
+    # Prefer the passages each claim was actually assessed against. A claim
+    # whose marker was missing/off-topic may have been tied to the best
+    # retrieved passage during assessment; that reassignment is authoritative.
+    resolved: set[int] = set()
+    for _, verdict in core_verdicts + secondary_verdicts:
+        resolved.update(verdict.get("resolved_ids") or [])
+    used = sorted(resolved & set(passages))
+    if not used:
+        used = _used_ids(sections, set(passages))
+    # Keep the visible markers consistent with the citations we return.
+    used_set = set(used)
+    for name in ("situation", "application", "instruction"):
+        body = sections.get(name) or ""
+        sections[name] = MARKER_RE.sub(
+            lambda m: m.group(0) if int(m.group(1)) in used_set else "",
+            body)
     if not used:
         _push(warnings, "no_citations_in_answer")
         return _abstain(

@@ -33,6 +33,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
+from .claims import normalise_citation_markers
+
 PROMPT_VERSION = "v6"
 
 SYSTEM_PROMPT = """\
@@ -183,6 +185,7 @@ def normalise_response_text(text: str) -> str:
                 .replace("\u200b", "")
                 .replace("\u00a0", " "))
     text = text.replace("：", ":")
+    text = normalise_citation_markers(text)
     text = _FENCE_LINE_RE.sub("", text)
     text = _FENCE_TOKEN_RE.sub("", text)
     text = text.replace("```", "").replace("~~~", "")
